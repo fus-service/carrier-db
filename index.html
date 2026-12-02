@@ -324,8 +324,6 @@ id="enddate">
 
 <label> Frequency (MHz)</label><br>
 
-<br><br>
-<label>TX Frequency (MHz)</label><br>
 
 <input
 type="number"
@@ -428,6 +426,34 @@ rows="5"></textarea>
 📡 Export Antenna
 </button>
 
+<hr>
+
+<h2>Change Management</h2>
+
+<label>Source Antenna</label><br>
+
+<select id="sourceAntenna">
+
+<option>Loading...</option>
+
+</select>
+
+<br><br>
+
+<label>Target Antenna</label><br>
+
+<select id="targetAntenna">
+
+<option>Loading...</option>
+
+</select>
+
+<br><br>
+
+<button onclick="moveCarriers()">
+🔄 Move All Carriers
+</button>
+    
 </div>
 
 </div>
@@ -504,7 +530,16 @@ loadDropdown(
     "antennas.csv",
     "antenna"
 );
+    
+loadDropdown(
+    "antennas.csv",
+    "sourceAntenna"
+);
 
+loadDropdown(
+    "antennas.csv",
+    "targetAntenna"
+);
 
 // =========================
 // New Dropdowns
@@ -599,10 +634,6 @@ document
 
     if(match){
 
-        document.getElementById(
-            "lineamp"
-        ).value =
-            match.Lineamp || "";
 
     }
 
@@ -838,7 +869,56 @@ function showSavedCount(){
     );
 
 }
+function moveCarriers(){
 
+    let carriers =
+        JSON.parse(
+            localStorage.getItem(
+                "carriers"
+            )
+        ) || [];
+
+    const source =
+        document.getElementById(
+            "sourceAntenna"
+        ).value;
+
+    const target =
+        document.getElementById(
+            "targetAntenna"
+        ).value;
+
+    let moved = 0;
+
+    carriers.forEach(carrier => {
+
+        if(
+            carrier.Antenna === source
+        ){
+
+            carrier.Antenna =
+                target;
+
+            moved++;
+
+        }
+
+    });
+
+    localStorage.setItem(
+        "carriers",
+        JSON.stringify(carriers)
+    );
+
+    alert(
+        moved +
+        " carrier(s) moved from " +
+        source +
+        " to " +
+        target
+    );
+
+}
 </script>
 
 </body>
