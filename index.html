@@ -235,12 +235,122 @@ Modem Locations
 Carrier Information / SSOG Information
 </h2>
 
-    
+<h3>SSOG Information</h3>
+
+<label>Satellite</label><br>
+
+<select id="satellite">
+
+<option>Loading...</option>
+
+</select>
+
+<br><br>
+
+<label>Transponder</label><br>
+
+<select id="transponder">
+
+<option>Loading...</option>
+
+</select>
+
+<br><br>
+
+<label>Beam</label><br>
+
+<input
+type="text"
+id="beam">
+
+<br><br>
+
+<label>Polarization</label><br>
+
+<select id="pol">
+
+<option>V/H</option>
+<option>H/V</option>
+<option>LHCP/RHCP</option>
+<option>RHCP/LHCP</option>
+<option>Horizontal</option>
+<option>Vertical</option>
+
+</select>
+
+<br><br>
+
+<h3>Carrier Information</h3>
+
 <label>Carrier ID</label><br>
 
 <input
 type="text"
 id="carrierid">
+
+<br><br>
+
+<label>Service ID</label><br>
+
+<input
+type="text"
+id="serviceid">
+
+<br><br>
+
+<label>Tx E/S Code</label><br>
+
+<input
+type="text"
+id="txes">
+
+<br><br>
+
+<label>Rx E/S Code</label><br>
+
+<input
+type="text"
+id="rxes">
+
+<br><br>
+
+<label>TX Frequency (MHz)</label><br>
+
+<input
+type="number"
+id="txfreq">
+
+<br><br>
+
+<label>RX Frequency (MHz)</label><br>
+
+<input
+type="number"
+id="rxfreq">
+
+<br><br>
+
+<label>Info. Rate (kbps)</label><br>
+
+<input
+type="number"
+id="inforate">
+
+<br><br>
+
+<label>Allocated BW (MHz)</label><br>
+
+<input
+type="number"
+id="bandwidth">
+
+<br><br>
+
+<label>U/L EIRP (dBW)</label><br>
+
+<input
+type="number"
+id="uleirp">
 
 <br><br>
 
@@ -254,37 +364,11 @@ id="carrierid">
 
 <br><br>
 
-<label>Satellite</label><br>
-
-<select id="satellite">
-
-<option>Loading...</option>
-
-</select>
-
-<br><br>
-
-<label>Service ID</label><br>
-
-<input
-type="text"
-id="serviceid">
-
-<br><br>
-
 <label>Service Name</label><br>
 
 <input
 type="text"
 id="servicename">
-
-<br><br>
-
-<label>Allocated BW (MHz)</label><br>
-
-<input
-type="text"
-id="bandwidth">
 
 <br><br>
 
@@ -309,74 +393,6 @@ id="startdate">
 <input
 type="date"
 id="enddate">
-
-<br><br>
-
-<label>Transponder</label><br>
-
-<select id="transponder">
-
-<option>Loading...</option>
-
-</select>
-
-<br><br>
-
-<label> Frequency (MHz)</label><br>
-
-
-<input
-type="number"
-id="txfreq">
-
-<br><br>
-
-<label>RX Frequency (MHz)</label><br>
-
-<input
-type="number"
-id="rxfreq">
-
-<br><br>
-
-<label>TxRx</label><br>
-
-<select id="txrx">
-
-<option>TX</option>
-<option>RX</option>
-<option>TX+RX</option>
-
-</select>
-
-<br><br>
-
-<label>Polarization</label><br>
-
-<select id="pol">
-
-<option>Left-Hand Circular</option>
-<option>Right-Hand Circular</option>
-<option>Horizontal</option>
-<option>Vertical</option>
-
-</select>
-
-<br><br>
-
-<label>Planned CF</label><br>
-
-<input
-type="text"
-id="plannedcf">
-
-<br><br>
-
-<label>Carrier Data Rate</label><br>
-
-<input
-type="text"
-id="rate">
 
 <br><br>
 
