@@ -2,35 +2,53 @@
 <html>
 
 <head>
-    <title>FUS Carrier Database V2</title>
 
-    <style>
+<title>FUS Carrier Database V2</title>
 
-        body{
-            font-family:Segoe UI,Arial,sans-serif;
-            margin:20px;
-        }
+<style>
 
-        input{
-            padding:8px;
-            width:250px;
-        }
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    margin:20px;
+}
 
-        button{
-            padding:8px 12px;
-            margin-top:10px;
-            margin-right:5px;
-        }
+input,
+select,
+textarea{
 
-        #carrierDetails{
-            margin-top:20px;
-            padding:15px;
-            border:1px solid #ccc;
-            border-radius:6px;
-            background:#f8f8f8;
-        }
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:15px;
+    box-sizing:border-box;
 
-    </style>
+}
+
+button{
+
+    padding:10px 15px;
+    margin-right:5px;
+    margin-top:5px;
+
+}
+
+.card{
+
+    border:1px solid #ccc;
+    border-radius:6px;
+    padding:15px;
+    margin-top:20px;
+    background:#f8f8f8;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+</style>
 
 </head>
 
@@ -40,14 +58,12 @@
 
 <h2>Carrier Search</h2>
 
-<label>Carrier ID</label><br>
+<label>Carrier ID</label>
 
 <input
 type="text"
 id="searchCarrierId"
 placeholder="CXR:31576790">
-
-<br><br>
 
 <button onclick="searchCarrier()">
 🔍 Search Carrier
@@ -57,17 +73,140 @@ placeholder="CXR:31576790">
 🧹 Clear
 </button>
 
-<hr>
+<div
+id="carrierDetails"
+class="card">
 
-<h2>Carrier Details</h2>
+Search for a Carrier ID.
 
-<div id="carrierDetails">
+</div>
 
-Search for a Carrier ID to load carrier information.
+<div
+id="rfSection"
+class="card hidden">
+
+<h2>RF Infrastructure</h2>
+
+<label>Antenna</label>
+
+<select id="rfAntenna">
+
+<option>Select...</option>
+
+</select>
+
+<label>Modem Location</label>
+
+<select id="rfModemLocation">
+
+<option>Select...</option>
+
+</select>
+
+<label>Online Modem</label>
+
+<select id="rfOnlineModem">
+
+<option>Select...</option>
+
+</select>
+
+<label>BC Frequency</label>
+
+<select id="rfBCFreq">
+
+<option>Select...</option>
+
+</select>
+
+<label>Line Amplifier</label>
+
+<select id="rfLineAmp">
+
+<option>Select...</option>
+
+</select>
+
+<label>Remarks</label>
+
+<textarea
+id="rfRemarks"
+rows="4"></textarea>
+
+<button onclick="saveLocalChanges()">
+💾 Save Local Changes
+</button>
 
 </div>
 
 <script>
+
+async function loadDropdown(csvFile, dropdownId){
+
+    const response =
+        await fetch(csvFile);
+
+    const text =
+        await response.text();
+
+    const rows =
+        text.split(/\r?\n/);
+
+    const dropdown =
+        document.getElementById(dropdownId);
+
+    dropdown.innerHTML =
+        "<option>Select...</option>";
+
+    rows.slice(1).forEach(row => {
+
+        if(row.trim()){
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                row.trim();
+
+            option.textContent =
+                row.trim();
+
+            dropdown.appendChild(
+                option
+            );
+
+        }
+
+    });
+
+}
+
+loadDropdown(
+    "antennas.csv",
+    "rfAntenna"
+);
+
+loadDropdown(
+    "Rack-Modemlocations.csv",
+    "rfModemLocation"
+);
+
+loadDropdown(
+    "onlinemodems.csv",
+    "rfOnlineModem"
+);
+
+loadDropdown(
+    "bcfrequency.csv",
+    "rfBCFreq"
+);
+
+loadDropdown(
+    "lineamplifier.csv",
+    "rfLineAmp"
+);
 
 async function searchCarrier(){
 
@@ -79,112 +218,97 @@ async function searchCarrier(){
     if(!carrierId){
 
         alert(
-            "Please enter a Carrier ID"
+            "Enter Carrier ID"
         );
 
         return;
 
     }
 
-    try{
+    const response =
+        await fetch(
+            "carrierdatabase.csv"
+        );
 
-        const response =
-            await fetch(
-                "carrierdatabase.csv"
-            );
+    const text =
+        await response.text();
 
-        if(!response.ok){
+    const rows =
+        text.split(/\r?\n/);
+
+    let found = false;
+
+    for(let i = 1; i < rows.length; i++){
+
+        const row =
+            rows[i];
+
+        if(
+            row.startsWith(
+                carrierId + ","
+            )
+        ){
+
+            const cols =
+                row.split(",");
 
             document.getElementById(
                 "carrierDetails"
             ).innerHTML =
 
-            "<b>Error loading carrierdatabase.csv</b>";
+            "<h3>Carrier Found</h3>" +
 
-            return;
+            "<b>Carrier ID:</b> " + cols[0] + "<br>" +
 
-        }
+            "<b>Satellite:</b> " + cols[1] + "<br>" +
 
-        const text =
-            await response.text();
+            "<b>Connectivity:</b> " + cols[2] + "<br>" +
 
-        const rows =
-            text.split(/\r?\n/);
+            "<b>Customer:</b> " + cols[3] + "<br>" +
 
-        let found = false;
+            "<b>Account:</b> " + cols[4] + "<br>" +
 
-        for(let i = 1; i < rows.length; i++){
+            "<b>TX Frequency:</b> " + cols[5] + "<br>" +
 
-            const row = rows[i];
+            "<b>RX Frequency:</b> " + cols[6] + "<br>" +
 
-            if(
-                row.startsWith(
-                    carrierId + ","
+            "<b>Bandwidth:</b> " + cols[7] + "<br>" +
+
+            "<b>Status:</b> " + cols[8];
+
+            document
+                .getElementById(
+                    "rfSection"
                 )
-            ){
+                .classList
+                .remove(
+                    "hidden"
+                );
 
-                const cols =
-                    row.split(",");
+            found = true;
 
-                document.getElementById(
-                    "carrierDetails"
-                ).innerHTML =
-
-                "<h3>Carrier Found</h3>" +
-
-                "<b>Carrier ID:</b> " + (cols[0] || "") + "<br><br>" +
-
-                "<b>Satellite:</b> " + (cols[1] || "") + "<br>" +
-
-                "<b>Connectivity:</b> " + (cols[2] || "") + "<br>" +
-
-                "<b>Customer:</b> " + (cols[3] || "") + "<br>" +
-
-                "<b>Account:</b> " + (cols[4] || "") + "<br>" +
-
-                "<b>TX Frequency:</b> " + (cols[5] || "") + "<br>" +
-
-                "<b>RX Frequency:</b> " + (cols[6] || "") + "<br>" +
-
-                "<b>Bandwidth:</b> " + (cols[7] || "") + " MHz<br>" +
-
-                "<b>Status:</b> " + (cols[8] || "");
-
-                found = true;
-
-                break;
-
-            }
-
-        }
-
-        if(!found){
-
-            document.getElementById(
-                "carrierDetails"
-            ).innerHTML =
-
-            "<h3>Carrier Not Found</h3>" +
-
-            "Carrier ID <b>" +
-
-            carrierId +
-
-            "</b> was not found in the APS export.";
+            break;
 
         }
 
     }
 
-    catch(error){
+    if(!found){
 
         document.getElementById(
             "carrierDetails"
         ).innerHTML =
 
-        "<b>Error:</b> " +
+        "<b>Carrier not found</b>";
 
-        error.message;
+        document
+            .getElementById(
+                "rfSection"
+            )
+            .classList
+            .add(
+                "hidden"
+            );
 
     }
 
@@ -200,7 +324,15 @@ function clearResult(){
         "carrierDetails"
     ).innerHTML =
 
-    "Search for a Carrier ID to load carrier information.";
+    "Search for a Carrier ID.";
+
+}
+
+function saveLocalChanges(){
+
+    alert(
+        "Phase 3 - Save Local Changes"
+    );
 
 }
 
