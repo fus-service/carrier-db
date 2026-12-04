@@ -60,6 +60,16 @@ async function searchCarrier(){
     const response =
     await fetch("carrierdatabase.csv");
 
+if (!response.ok) {
+
+    document.getElementById(
+        "carrierDetails"
+    ).innerHTML =
+        "<b>Error loading carrierdatabase.csv</b>";
+
+    return;
+}
+
     const text =
         await response.text();
 
