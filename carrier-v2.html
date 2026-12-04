@@ -299,17 +299,21 @@ async function searchCarrier(){
             "<b>Status:</b> " + cols[8];
 
             document
-                .getElementById(
-                    "rfSection"
-                )
-                .classList
-                .remove(
-                    "hidden"
-                );
+    .getElementById(
+        "rfSection"
+    )
+    .classList
+    .remove(
+        "hidden"
+    );
 
-            found = true;
+loadSavedRFData(
+    carrierId
+);
 
-            break;
+found = true;
+
+break;
 
         }
 
