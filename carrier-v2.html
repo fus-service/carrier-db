@@ -87,6 +87,14 @@ class="card hidden">
 
 <h2>RF Infrastructure</h2>
 
+<label>Service ID</label>
+
+<select id="rfServiceId">
+
+<option>Select...</option>
+
+</select>
+
 <label>Antenna</label>
 
 <select id="rfAntenna">
@@ -204,6 +212,11 @@ async function loadDropdown(csvFile, dropdownId){
     });
 
 }
+
+loadDropdown(
+    "serviceid.csv",
+    "rfServiceId"
+);
 
 loadDropdown(
     "antennas.csv",
@@ -363,13 +376,65 @@ function saveLocalChanges(){
 
     const rfData = {
 
-        CarrierID:
-            carrierId,
+    CarrierID:
+        carrierId,
 
-        Antenna:
-            document.getElementById(
-                "rfAntenna"
-            ).value,
+    ServiceID:
+        document.getElementById(
+            "rfServiceId"
+        ).value,
+
+    const rfData = {
+
+    CarrierID:
+        carrierId,
+
+    ServiceID:
+        document.getElementById(
+            "rfServiceId"
+        ).value,
+
+    Antenna:
+        document.getElementById(
+            "rfAntenna"
+        ).value,
+
+    ModemLocation:
+        document.getElementById(
+            "rfModemLocation"
+        ).value,
+
+    OnlineModem:
+        document.getElementById(
+            "rfOnlineModem"
+        ).value,
+
+    BCFrequency:
+        document.getElementById(
+            "rfBCFreq"
+        ).value,
+
+    LineAmplifier:
+        document.getElementById(
+            "rfLineAmp"
+        ).value,
+
+    ChangeNumber:
+        document.getElementById(
+            "changeNumber"
+        ).value,
+
+    OperationalStatus:
+        document.getElementById(
+            "operationalStatus"
+        ).value,
+
+    Remarks:
+        document.getElementById(
+            "rfRemarks"
+        ).value
+
+};
 
         ModemLocation:
             document.getElementById(
@@ -434,6 +499,11 @@ function saveLocalChanges(){
 
     const record =
         JSON.parse(saved);
+        
+        document.getElementById(
+    "rfServiceId"
+).value =
+    record.ServiceID || "";
 
     document.getElementById(
         "rfAntenna"
