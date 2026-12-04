@@ -58,7 +58,7 @@ async function searchCarrier(){
     }
 
     const response =
-        await fetch("carrier.csv");
+    await fetch("carrierdatabase.csv");
 
     const text =
         await response.text();
@@ -75,11 +75,16 @@ async function searchCarrier(){
         ){
 
             document.getElementById(
-                "carrierDetails"
-            ).innerHTML =
-                "<pre>" +
-                row +
-                "</pre>";
+    "carrierDetails"
+).innerHTML =
+
+"<h3>Carrier Found</h3>" +
+
+"<pre>" +
+
+row +
+
+"</pre>";
 
             found = true;
 
