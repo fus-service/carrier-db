@@ -415,6 +415,63 @@ function saveLocalChanges(){
 );
 
 }
+    function loadSavedRFData(carrierId){
+
+    const saved =
+        localStorage.getItem(
+            carrierId
+        );
+
+    if(!saved){
+
+        return;
+
+    }
+
+    const record =
+        JSON.parse(saved);
+
+    document.getElementById(
+        "rfAntenna"
+    ).value =
+        record.Antenna || "";
+
+    document.getElementById(
+        "rfModemLocation"
+    ).value =
+        record.ModemLocation || "";
+
+    document.getElementById(
+        "rfOnlineModem"
+    ).value =
+        record.OnlineModem || "";
+
+    document.getElementById(
+        "rfBCFreq"
+    ).value =
+        record.BCFrequency || "";
+
+    document.getElementById(
+        "rfLineAmp"
+    ).value =
+        record.LineAmplifier || "";
+
+    document.getElementById(
+        "changeNumber"
+    ).value =
+        record.ChangeNumber || "";
+
+    document.getElementById(
+        "operationalStatus"
+    ).value =
+        record.OperationalStatus || "Active";
+
+    document.getElementById(
+        "rfRemarks"
+    ).value =
+        record.Remarks || "";
+
+}
 
 </script>
 
