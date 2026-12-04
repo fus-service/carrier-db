@@ -111,17 +111,31 @@ if (!response.ok) {
             row.startsWith(carrierId + ",")
         ){
 
-            document.getElementById(
-                "carrierDetails"
-            ).innerHTML =
+        const cols = row.split(",");
 
-            "<h3>Carrier Found</h3>" +
+document.getElementById(
+    "carrierDetails"
+).innerHTML =
 
-            "<pre>" +
+"<h3>Carrier Found</h3>" +
 
-            row +
+"<b>Carrier ID:</b> " + cols[0] + "<br>" +
 
-            "</pre>";
+"<b>Satellite:</b> " + cols[1] + "<br>" +
+
+"<b>Connectivity:</b> " + cols[2] + "<br>" +
+
+"<b>Customer:</b> " + cols[3] + "<br>" +
+
+"<b>Account:</b> " + cols[4] + "<br>" +
+
+"<b>TX Frequency:</b> " + cols[5] + "<br>" +
+
+"<b>RX Frequency:</b> " + cols[6] + "<br>" +
+
+"<b>Bandwidth:</b> " + cols[7] + " MHz<br>" +
+
+"<b>Status:</b> " + cols[8]; 
 
             found = true;
 
