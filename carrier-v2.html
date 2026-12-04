@@ -149,7 +149,13 @@ id="changeNumber">
 
 </select>
 
-<button onclick="saveLocalChanges()">
+<label>Remarks</label>
+
+<textarea
+id="rfRemarks"
+rows="4"></textarea>
+    
+    <button onclick="saveLocalChanges()">
 💾 Save Local Changes
 </button>
 
@@ -404,9 +410,9 @@ function saveLocalChanges(){
     );
 
     alert(
-        "RF Data Saved for " +
-        carrierId
-    );
+    "RF Data Saved Successfully\n\nCarrier ID: " +
+    carrierId
+);
 
 }
 
