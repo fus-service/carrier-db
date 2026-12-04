@@ -2,20 +2,50 @@
 <html>
 
 <head>
-<title>FUS Carrier Database V2</title>
+    <title>FUS Carrier Database V2</title>
+
+    <style>
+
+        body{
+            font-family:Segoe UI,Arial,sans-serif;
+            margin:20px;
+        }
+
+        input{
+            padding:8px;
+            width:250px;
+        }
+
+        button{
+            padding:8px 12px;
+            margin-top:10px;
+            margin-right:5px;
+        }
+
+        #carrierDetails{
+            margin-top:20px;
+            padding:15px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            background:#f8f8f8;
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<h1>FUS Carrier Database V2</h1>
+<h1>📡 FUS Carrier Database V2</h1>
 
 <h2>Carrier Search</h2>
 
-<label>Carrier ID</label>
+<label>Carrier ID</label><br>
 
 <input
 type="text"
-id="searchCarrierId">
+id="searchCarrierId"
+placeholder="CXR:31576790">
 
 <br><br>
 
@@ -23,8 +53,8 @@ id="searchCarrierId">
 🔍 Search Carrier
 </button>
 
-<button>
-➕ Create New Carrier
+<button onclick="clearResult()">
+🧹 Clear
 </button>
 
 <hr>
@@ -33,11 +63,10 @@ id="searchCarrierId">
 
 <div id="carrierDetails">
 
-<p>
 Search for a Carrier ID to load carrier information.
-</p>
 
 </div>
+
 <script>
 
 async function searchCarrier(){
@@ -57,150 +86,126 @@ async function searchCarrier(){
 
     }
 
-    const response =
-    await fetch("carrierdatabase.csv");
+    try{
 
-if (!response.ok) {
+        const response =
+            await fetch(
+                "carrierdatabase.csv"
+            );
+
+        if(!response.ok){
+
+            document.getElementById(
+                "carrierDetails"
+            ).innerHTML =
+
+            "<b>Error loading carrierdatabase.csv</b>";
+
+            return;
+
+        }
+
+        const text =
+            await response.text();
+
+        const rows =
+            text.split(/\r?\n/);
+
+        let found = false;
+
+        for(let i = 1; i < rows.length; i++){
+
+            const row = rows[i];
+
+            if(
+                row.startsWith(
+                    carrierId + ","
+                )
+            ){
+
+                const cols =
+                    row.split(",");
+
+                document.getElementById(
+                    "carrierDetails"
+                ).innerHTML =
+
+                "<h3>Carrier Found</h3>" +
+
+                "<b>Carrier ID:</b> " + (cols[0] || "") + "<br><br>" +
+
+                "<b>Satellite:</b> " + (cols[1] || "") + "<br>" +
+
+                "<b>Connectivity:</b> " + (cols[2] || "") + "<br>" +
+
+                "<b>Customer:</b> " + (cols[3] || "") + "<br>" +
+
+                "<b>Account:</b> " + (cols[4] || "") + "<br>" +
+
+                "<b>TX Frequency:</b> " + (cols[5] || "") + "<br>" +
+
+                "<b>RX Frequency:</b> " + (cols[6] || "") + "<br>" +
+
+                "<b>Bandwidth:</b> " + (cols[7] || "") + " MHz<br>" +
+
+                "<b>Status:</b> " + (cols[8] || "");
+
+                found = true;
+
+                break;
+
+            }
+
+        }
+
+        if(!found){
+
+            document.getElementById(
+                "carrierDetails"
+            ).innerHTML =
+
+            "<h3>Carrier Not Found</h3>" +
+
+            "Carrier ID <b>" +
+
+            carrierId +
+
+            "</b> was not found in the APS export.";
+
+        }
+
+    }
+
+    catch(error){
+
+        document.getElementById(
+            "carrierDetails"
+        ).innerHTML =
+
+        "<b>Error:</b> " +
+
+        error.message;
+
+    }
+
+}
+
+function clearResult(){
+
+    document.getElementById(
+        "searchCarrierId"
+    ).value = "";
 
     document.getElementById(
         "carrierDetails"
     ).innerHTML =
-        "<b>Error loading carrierdatabase.csv</b>";
 
-    return;
-}
-
-    const text =
-        await response.text();
-
-    async function searchCarrier(){
-
-    const carrierId =
-        document.getElementById(
-            "searchCarrierId"
-        ).value.trim();
-
-    if(!carrierId){
-
-        alert(
-            "Please enter a Carrier ID"
-        );
-
-        return;
-
-    }
-
-    const response =
-        await fetch(
-            "carrierdatabase.csv"
-        );
-
-    const text =
-        await response.text();
-
-    const rows =
-        text.split(/\r?\n/);
-
-    let found = false;
-
-    for(let i = 1; i < rows.length; i++){
-
-        const row = rows[i];
-
-        if(
-            row.startsWith(carrierId + ",")
-        ){
-
-        const cols = row.split(",");
-
-document.getElementById(
-    "carrierDetails"
-).innerHTML =
-
-"<h3>Carrier Found</h3>" +
-
-"<b>Carrier ID:</b> " + cols[0] + "<br>" +
-
-"<b>Satellite:</b> " + cols[1] + "<br>" +
-
-"<b>Connectivity:</b> " + cols[2] + "<br>" +
-
-"<b>Customer:</b> " + cols[3] + "<br>" +
-
-"<b>Account:</b> " + cols[4] + "<br>" +
-
-"<b>TX Frequency:</b> " + cols[5] + "<br>" +
-
-"<b>RX Frequency:</b> " + cols[6] + "<br>" +
-
-"<b>Bandwidth:</b> " + cols[7] + " MHz<br>" +
-
-"<b>Status:</b> " + cols[8]; 
-
-            found = true;
-
-            break;
-
-        }
-
-    }
-
-    if(!found){
-
-        document.getElementById(
-            "carrierDetails"
-        ).innerHTML =
-
-        "<b>Carrier not found.</b><br><br>" +
-
-        "Click 'Create New Carrier' to add it.";
-
-    }
-
-}
-
-    let found = false;
-
-    rows.forEach(row => {
-
-       if(
-    row.toUpperCase().includes(
-        carrierId.toUpperCase()
-    )
-)
-        {
-
-            document.getElementById(
-    "carrierDetails"
-).innerHTML =
-
-"<h3>Carrier Found</h3>" +
-
-"<pre>" +
-
-row +
-
-"</pre>";
-
-            found = true;
-
-        }
-
-    });
-
-    if(!found){
-
-        document.getElementById(
-            "carrierDetails"
-        ).innerHTML =
-            "<b>Carrier not found.</b><br><br>" +
-            "Click 'Create New Carrier' to add it.";
-
-    }
+    "Search for a Carrier ID to load carrier information.";
 
 }
 
 </script>
+
 </body>
 
 </html>
