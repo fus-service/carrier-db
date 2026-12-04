@@ -70,9 +70,12 @@ async function searchCarrier(){
 
     rows.forEach(row => {
 
-        if(
-            row.includes(carrierId)
-        ){
+       if(
+    row.toUpperCase().includes(
+        carrierId.toUpperCase()
+    )
+)
+        {
 
             document.getElementById(
     "carrierDetails"
