@@ -127,11 +127,27 @@ class="card hidden">
 
 </select>
 
-<label>Remarks</label>
+<label>Change Number</label>
 
-<textarea
-id="rfRemarks"
-rows="4"></textarea>
+<input
+type="text"
+id="changeNumber">
+
+<label>Operational Status</label>
+
+<select id="operationalStatus">
+
+<option>Active</option>
+
+<option>Planned</option>
+
+<option>Temporary</option>
+
+<option>Suspended</option>
+
+<option>Removed</option>
+
+</select>
 
 <button onclick="saveLocalChanges()">
 💾 Save Local Changes
@@ -330,8 +346,66 @@ function clearResult(){
 
 function saveLocalChanges(){
 
+    const carrierId =
+        document.getElementById(
+            "searchCarrierId"
+        ).value;
+
+    const rfData = {
+
+        CarrierID:
+            carrierId,
+
+        Antenna:
+            document.getElementById(
+                "rfAntenna"
+            ).value,
+
+        ModemLocation:
+            document.getElementById(
+                "rfModemLocation"
+            ).value,
+
+        OnlineModem:
+            document.getElementById(
+                "rfOnlineModem"
+            ).value,
+
+        BCFrequency:
+            document.getElementById(
+                "rfBCFreq"
+            ).value,
+
+        LineAmplifier:
+            document.getElementById(
+                "rfLineAmp"
+            ).value,
+
+        ChangeNumber:
+            document.getElementById(
+                "changeNumber"
+            ).value,
+
+        OperationalStatus:
+            document.getElementById(
+                "operationalStatus"
+            ).value,
+
+        Remarks:
+            document.getElementById(
+                "rfRemarks"
+            ).value
+
+    };
+
+    localStorage.setItem(
+        carrierId,
+        JSON.stringify(rfData)
+    );
+
     alert(
-        "Phase 3 - Save Local Changes"
+        "RF Data Saved for " +
+        carrierId
     );
 
 }
