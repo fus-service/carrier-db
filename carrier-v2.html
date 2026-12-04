@@ -19,7 +19,7 @@ id="searchCarrierId">
 
 <br><br>
 
-<button>
+<button onclick="searchCarrier()">
 🔍 Search Carrier
 </button>
 
@@ -38,7 +38,68 @@ Search for a Carrier ID to load carrier information.
 </p>
 
 </div>
+<script>
 
+async function searchCarrier(){
+
+    const carrierId =
+        document.getElementById(
+            "searchCarrierId"
+        ).value.trim();
+
+    if(!carrierId){
+
+        alert(
+            "Please enter a Carrier ID"
+        );
+
+        return;
+
+    }
+
+    const response =
+        await fetch("carrier.csv");
+
+    const text =
+        await response.text();
+
+    const rows =
+        text.split("\n");
+
+    let found = false;
+
+    rows.forEach(row => {
+
+        if(
+            row.includes(carrierId)
+        ){
+
+            document.getElementById(
+                "carrierDetails"
+            ).innerHTML =
+                "<pre>" +
+                row +
+                "</pre>";
+
+            found = true;
+
+        }
+
+    });
+
+    if(!found){
+
+        document.getElementById(
+            "carrierDetails"
+        ).innerHTML =
+            "<b>Carrier not found.</b><br><br>" +
+            "Click 'Create New Carrier' to add it.";
+
+    }
+
+}
+
+</script>
 </body>
 
 </html>
