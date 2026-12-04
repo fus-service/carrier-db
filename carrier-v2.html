@@ -376,65 +376,18 @@ function saveLocalChanges(){
 
     const rfData = {
 
-    CarrierID:
-        carrierId,
+        CarrierID:
+            carrierId,
 
-    ServiceID:
-        document.getElementById(
-            "rfServiceId"
-        ).value,
+        ServiceID:
+            document.getElementById(
+                "rfServiceId"
+            ).value,
 
-    const rfData = {
-
-    CarrierID:
-        carrierId,
-
-    ServiceID:
-        document.getElementById(
-            "rfServiceId"
-        ).value,
-
-    Antenna:
-        document.getElementById(
-            "rfAntenna"
-        ).value,
-
-    ModemLocation:
-        document.getElementById(
-            "rfModemLocation"
-        ).value,
-
-    OnlineModem:
-        document.getElementById(
-            "rfOnlineModem"
-        ).value,
-
-    BCFrequency:
-        document.getElementById(
-            "rfBCFreq"
-        ).value,
-
-    LineAmplifier:
-        document.getElementById(
-            "rfLineAmp"
-        ).value,
-
-    ChangeNumber:
-        document.getElementById(
-            "changeNumber"
-        ).value,
-
-    OperationalStatus:
-        document.getElementById(
-            "operationalStatus"
-        ).value,
-
-    Remarks:
-        document.getElementById(
-            "rfRemarks"
-        ).value
-
-};
+        Antenna:
+            document.getElementById(
+                "rfAntenna"
+            ).value,
 
         ModemLocation:
             document.getElementById(
@@ -479,11 +432,12 @@ function saveLocalChanges(){
     );
 
     alert(
-    "RF Data Saved Successfully\n\nCarrier ID: " +
-    carrierId
-);
+        "RF Data Saved Successfully\n\nCarrier ID: " +
+        carrierId
+    );
 
 }
+
     function loadSavedRFData(carrierId){
 
     const saved =
