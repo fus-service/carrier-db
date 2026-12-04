@@ -73,8 +73,77 @@ if (!response.ok) {
     const text =
         await response.text();
 
+    async function searchCarrier(){
+
+    const carrierId =
+        document.getElementById(
+            "searchCarrierId"
+        ).value.trim();
+
+    if(!carrierId){
+
+        alert(
+            "Please enter a Carrier ID"
+        );
+
+        return;
+
+    }
+
+    const response =
+        await fetch(
+            "carrierdatabase.csv"
+        );
+
+    const text =
+        await response.text();
+
     const rows =
-        text.split("\n");
+        text.split(/\r?\n/);
+
+    let found = false;
+
+    for(let i = 1; i < rows.length; i++){
+
+        const row = rows[i];
+
+        if(
+            row.startsWith(carrierId + ",")
+        ){
+
+            document.getElementById(
+                "carrierDetails"
+            ).innerHTML =
+
+            "<h3>Carrier Found</h3>" +
+
+            "<pre>" +
+
+            row +
+
+            "</pre>";
+
+            found = true;
+
+            break;
+
+        }
+
+    }
+
+    if(!found){
+
+        document.getElementById(
+            "carrierDetails"
+        ).innerHTML =
+
+        "<b>Carrier not found.</b><br><br>" +
+
+        "Click 'Create New Carrier' to add it.";
+
+    }
+
+}
 
     let found = false;
 
